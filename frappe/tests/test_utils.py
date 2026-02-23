@@ -390,9 +390,16 @@ class TestMoney(IntegrationTestCase):
 				)
 
 	def test_money_in_words_without_fraction(self):
-		# VND doesn't have fractions
+		# VND: 42.01 with fraction_units=10 -> fraction part 0.01*10=0.1 -> 0 units
 		words = money_in_words("42.01", "VND")
-		self.assertEqual(words, "VND Forty Two only.")
+		self.assertEqual(words, "VND Forty Two and Zero Hào only.")
+
+	def test_money_in_words_currency_with_fraction(self):
+		# After fix for #37394: CNY has fraction "Fen", decimal part included
+		words = money_in_words(1500.50, "CNY")
+		self.assertIn("CNY", words)
+		self.assertIn("Fen", words)
+		self.assertIn("only.", words)
 
 
 class TestDataManipulation(IntegrationTestCase):

@@ -1556,14 +1556,14 @@ def money_in_words(
 	if main == "0" and fraction in ["0", "00", "000"]:
 		out = _(main_currency, context="Currency") + " " + _("Zero")
 	elif main == "0":
-		out = f"{fraction_in_words()} {fraction_currency}"
+		out = f"{fraction_in_words()} {fraction_currency}" if fraction_currency else fraction_in_words()
 	else:
 		if main_currency == "DZD":
 			# Use Dinars for Algerian Compliance
 			out = in_words(main, in_million).title() + " " + _("Dinars", context="Currency")
 		else:
 			out = _(main_currency, context="Currency") + " " + in_words(main, in_million).title()
-		if cint(fraction):
+		if cint(fraction) and fraction_currency:
 			out = out + " " + _("and") + " " + fraction_in_words() + " " + fraction_currency
 
 	if main_currency == "DZD":
